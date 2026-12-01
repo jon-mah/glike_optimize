@@ -750,6 +750,9 @@ class SimulateARG():
                     "N_anc": 7300, "N_yri": 12300, "N_ooa": 2100, "N_ceu": 1000, "N_chb": 510,
                     "gr_ceu": 0.004, "gr_chb": 0.0055
                 }
+                print('true_test1')
+                demo = self.three_pop_out_of_africa_demo_no_m(**x_true)
+                print('true_test2')
             elif MODEL == '3G09':
                 x_true = {
                     "t1": 848, "t2": 5600, "t3": 8800,
@@ -757,12 +760,14 @@ class SimulateARG():
                     "gr_ceu": 0.004, "gr_chb": 0.0055,
                     "m_yri_ooa": 0, "m_yri_ceu": 0, "m_yri_chb": 0, "m_ceu_chb": 0,
                 }
+                demo = glike.three_pop_out_of_africa_demo(**x_true)
             elif MODEL == '3I21':
                 x_true = {
                     't1': 30, 't2': 50, 't3': 73.95, 't4': 290,
                     'N_yri': 10000, 'N_ceu': 10000, 'N_nea': 10000,
                     'm1': 0.029
                 }
+                demo = glike.neandertal_admixture_demo(**x_true)
             elif MODEL == '4A21':
                 x_true = {
                     't1': 140, 't2': 180, 't3': 200, 't4': 600,
@@ -771,6 +776,7 @@ class SimulateARG():
                     'N_bronze': 50000, 'N_yam': 5000, 'N_ehg': 10000,
                     'N_ne': 5000, 'N_wa': 5000, 'N_ooa': 5000, 'gr': 0.067
                 }
+                demo = glike.ancient_europe_demo(**x_true)
             else:
                 x_true = {
                     't1':19, 't2':411, 't3':1040, 't4':2004, 'r1':0.0,
@@ -778,20 +784,29 @@ class SimulateARG():
                     'N_eur':13388, 'N_asia':25234, 'N_pol':15695, 'N_aa':2702,
                     'N_ooa':2470, 'N_anc':2665, 'gr':0.078
                 }
-        if CMA_params:
-            x_true = {'t1': 55.011621001610386, 't2': 133.83139566053288, 
+                demo = glike.native_hawaiians_demo(**x_true)
+        elif CMA_params:
+            x_CMA = {'t1': 55.011621001610386, 't2': 133.83139566053288, 
                 't3': 38846.11092152734, 'N_anc': 22453.430698161006, 
                 'N_yri': 383.05284687097054, 'N_ooa': 525.26487741864, 
                 'N_ceu': 293.54608899316605, 'N_chb': 188.844355602063, 
                 'gr_ceu': 8.477556224701735e-05, 'gr_chb': 0.01086077550025692}
+            print('CMA_test1')
+            demo = self.three_pop_out_of_africa_demo_no_m(**x_CMA)
+            print('CMA_test2')
+            print(demo)
 
-        if gLike_params:
-            x_true = {'t1': 33.66786, 't2': 97.30886, 't3': 97.81987, 
+        elif gLike_params:
+            x_gLike = {'t1': 33.66786, 't2': 97.30886, 't3': 97.81987, 
                 'N_anc': 34966.222, 'N_yri': 19341.99342, 'N_ooa': 30878.45804, 
                 'N_ceu': 13583.28307, 'N_chb': 11372.06889, 'gr_ceu': 0.01875, 
                 'gr_chb': 0.03938}
+            print('gLike_test1')
+            demo = self.three_pop_out_of_africa_demo_no_m(**x_gLike)
+            print('gLike_test2')
 
-        num_trees = range(10, 10001, 10)
+        samples = {int(u): "ceu" for u in arg.samples()}
+        num_trees = range(10, 1001, 10)
         likelihood = []
         t_start = time.time()
         for num_tree in num_trees:
@@ -802,13 +817,21 @@ class SimulateARG():
                 for i in range(num_tree)
             ]
             i = 0
-            likelihood.append(glike.glike_trees(trees, true_demo))
+            this_likelihood = glike.glike_trees(
+                trees,
+                demo,
+                samples=samples,
+                kappa=KAPPA)
+            logger.info(this_likelihood)
+            likelihood.append(this_likelihood)
 
         logger.info(num_trees)
         logger.info(likelihood)
 
-        data = [num_trees, likelihood]
-        df = pd.DataFrame(data)
+        df = pd.DataFrame({
+            "num_trees": list(num_trees),
+            "log_likelihood": likelihood,
+        })
         df.to_csv(output_csv, index=False)
         
         elapsed = time.time() - t_start
