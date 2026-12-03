@@ -8,7 +8,7 @@
 #SBATCH --array=1-10
 #SBATCH --output=CMA_fixed_bug_%A_%a.log
 
-# SLURM_ARRAY_TASK_ID=1
+SLURM_ARRAY_TASK_ID=1
 
 NUM_TREE=20
 NUM_TREE_PREFIX="ntree_${NUM_TREE}_rep_${SLURM_ARRAY_TASK_ID}"

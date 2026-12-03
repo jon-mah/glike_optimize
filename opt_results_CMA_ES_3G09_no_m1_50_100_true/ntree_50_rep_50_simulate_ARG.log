@@ -1,0 +1,31 @@
+2026-12-03 12:56:09,866 - INFO - Beginning execution of simulate_and_fit_ARG.py in directory /home1/mahj/glike_optimize/opt_scripts
+
+2026-12-03 12:56:09,866 - INFO - Progress is being logged to ../opt_results_CMA_ES_3G09_no_m1_50_100_true/ntree_50_rep_50_simulate_ARG.log
+
+2026-12-03 12:56:09,867 - INFO - Parsed the following arguments:
+	TREES_DIR = /project2/jitang_1167/projects/glike_sglike_data/glike_on_3g09_model/trees_reps20-trees20_msprime1.0.0_no-mig-in-sim-est
+	REP = 1
+	N_SAMPLES_PER_POP = 500
+	N_SAMPLES = 1000.0
+	SEQUENCE_LENGTH = 30000000.0
+	RECOMBINATION_RATE = 1e-08
+	SEED = 1
+	NUM_TREES = 50
+	OPTIMIZER = CMA_ES
+	MODEL = 3G09_no_m
+	KAPPA = 10000
+	TRUE_START = True
+	FIXED_START = True
+	RANDOM_START = False
+	START_SEED = 1
+	outprefix = ../opt_results_CMA_ES_3G09_no_m1_50_100_true/ntree_50_rep_50
+
+2026-12-03 12:56:09,887 - INFO - Loaded 20 trees from /project2/jitang_1167/projects/glike_sglike_data/glike_on_3g09_model/trees_reps20-trees20_msprime1.0.0_no-mig-in-sim-est/true_1.trees
+2026-12-03 12:56:09,914 - INFO - Assigned 500 sample nodes each to YRI, CEU, CHB in sample-node order.
+2026-12-03 12:56:10,117 - INFO - Log likelihood of reference parameters: -319043.4429846346.
+2026-12-03 12:56:10,117 - INFO - Starting glike optimization.
+2026-12-03 12:58:58,571 - INFO - Finished fitting ARG.
+2026-12-03 12:58:58,571 - INFO - Finished in 0h 2m 48.5s
+2026-12-03 12:58:58,571 - INFO - Estimated: {'t1': 1.0000000072626671, 't2': 1.0000073672888763, 't3': 1.0000074929016673, 'N_anc': 49998.33680855834, 'N_yri': 7875.904315165125, 'N_ooa': 101.1193913341803, 'N_ceu': 4999.793226636422, 'N_chb': 4999.961637043617, 'gr_ceu': 5.872548313652165e-14, 'gr_chb': 2.740447556651674e-09}
+2026-12-03 12:58:58,571 - INFO - logp = -357127.1324223156  (true = -319043.4429846346)
+2026-12-03 12:58:58,571 - INFO - Pipeline executed succesfully.

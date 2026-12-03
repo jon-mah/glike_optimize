@@ -647,7 +647,8 @@ class SimulateARG():
             formatter_class=argparse.ArgumentDefaultsHelpFormatter)
         parser.add_argument(
             '--trees-dir', '--TREES_DIR', dest='TREES_DIR',
-            default='/project2/jitang_1167/projects/glike_sglike_data/glike_on_3g09_model/trees_reps20-trees20_msprime1.0.0_fix-all-mig-rates',
+            # default='/project2/jitang_1167/projects/glike_sglike_data/glike_on_3g09_model/trees_reps20-trees20_msprime1.0.0_no-mig-in-sim-est',
+            # default='/project2/jitang_1167/projects/glike_sglike_data/glike_on_3g09_model/trees_reps20-trees20_msprime1.0.0_fix-all-mig-rates',
             help='Directory containing true_<rep>.trees and positions_<rep>.json; '
                  'skip simulation when supplied.')
         parser.add_argument(
