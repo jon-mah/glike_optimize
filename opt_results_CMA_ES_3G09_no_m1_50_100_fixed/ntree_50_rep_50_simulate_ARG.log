@@ -1,8 +1,8 @@
-2026-12-03 13:20:20,068 - INFO - Beginning execution of simulate_and_fit_ARG.py in directory /home1/mahj/glike_optimize/opt_scripts
+2026-12-05 22:40:39,261 - INFO - Beginning execution of simulate_and_fit_ARG.py in directory /home1/mahj/glike_optimize/opt_scripts
 
-2026-12-03 13:20:20,068 - INFO - Progress is being logged to ../opt_results_CMA_ES_3G09_no_m1_50_100_fixed/ntree_50_rep_50_simulate_ARG.log
+2026-12-05 22:40:39,261 - INFO - Progress is being logged to ../opt_results_CMA_ES_3G09_no_m1_50_100_fixed/ntree_50_rep_50_simulate_ARG.log
 
-2026-12-03 13:20:20,068 - INFO - Parsed the following arguments:
+2026-12-05 22:40:39,261 - INFO - Parsed the following arguments:
 	TREES_DIR = None
 	REP = None
 	N_SAMPLES_PER_POP = 500
@@ -20,6 +20,6 @@
 	START_SEED = 1
 	outprefix = ../opt_results_CMA_ES_3G09_no_m1_50_100_fixed/ntree_50_rep_50
 
-2026-12-03 13:20:20,450 - INFO - Finished simulating ARG.
-2026-12-03 13:20:22,387 - INFO - Log likelihood of reference parameters: -474295.767750929.
-2026-12-03 13:20:22,387 - INFO - Starting glike optimization.
+2026-12-05 22:40:39,749 - INFO - Finished simulating ARG.
+2026-12-05 22:40:40,057 - INFO - Log likelihood of reference parameters: -474295.767750929.
+2026-12-05 22:40:40,057 - INFO - Starting glike optimization.

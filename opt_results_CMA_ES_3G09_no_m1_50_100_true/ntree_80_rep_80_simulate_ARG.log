@@ -1,10 +1,10 @@
-2026-12-03 13:02:07,639 - INFO - Beginning execution of simulate_and_fit_ARG.py in directory /home1/mahj/glike_optimize/opt_scripts
+2026-12-05 23:14:36,175 - INFO - Beginning execution of simulate_and_fit_ARG.py in directory /home1/mahj/glike_optimize/opt_scripts
 
-2026-12-03 13:02:07,639 - INFO - Progress is being logged to ../opt_results_CMA_ES_3G09_no_m1_50_100_true/ntree_80_rep_80_simulate_ARG.log
+2026-12-05 23:14:36,175 - INFO - Progress is being logged to ../opt_results_CMA_ES_3G09_no_m1_50_100_true/ntree_80_rep_80_simulate_ARG.log
 
-2026-12-03 13:02:07,639 - INFO - Parsed the following arguments:
-	TREES_DIR = /project2/jitang_1167/projects/glike_sglike_data/glike_on_3g09_model/trees_reps20-trees20_msprime1.0.0_no-mig-in-sim-est
-	REP = 1
+2026-12-05 23:14:36,175 - INFO - Parsed the following arguments:
+	TREES_DIR = None
+	REP = None
 	N_SAMPLES_PER_POP = 500
 	N_SAMPLES = 1000.0
 	SEQUENCE_LENGTH = 30000000.0
@@ -20,12 +20,6 @@
 	START_SEED = 1
 	outprefix = ../opt_results_CMA_ES_3G09_no_m1_50_100_true/ntree_80_rep_80
 
-2026-12-03 13:02:07,657 - INFO - Loaded 20 trees from /project2/jitang_1167/projects/glike_sglike_data/glike_on_3g09_model/trees_reps20-trees20_msprime1.0.0_no-mig-in-sim-est/true_1.trees
-2026-12-03 13:02:07,686 - INFO - Assigned 500 sample nodes each to YRI, CEU, CHB in sample-node order.
-2026-12-03 13:02:07,917 - INFO - Log likelihood of reference parameters: -319043.4429846346.
-2026-12-03 13:02:07,917 - INFO - Starting glike optimization.
-2026-12-03 13:06:10,427 - INFO - Finished fitting ARG.
-2026-12-03 13:06:10,427 - INFO - Finished in 0h 4m 2.5s
-2026-12-03 13:06:10,427 - INFO - Estimated: {'t1': 1.0000000073487236, 't2': 1.0000004161438698, 't3': 1.00000103565282, 'N_anc': 49994.83686782527, 'N_yri': 7948.722840877313, 'N_ooa': 100.00000137017513, 'N_ceu': 4999.28407561556, 'N_chb': 4986.3845916807595, 'gr_ceu': 0.04488810267559512, 'gr_chb': 2.626189284443277e-07}
-2026-12-03 13:06:10,427 - INFO - logp = -357120.0419192846  (true = -319043.4429846346)
-2026-12-03 13:06:10,427 - INFO - Pipeline executed succesfully.
+2026-12-05 23:14:36,783 - INFO - Finished simulating ARG.
+2026-12-05 23:14:37,151 - INFO - Log likelihood of reference parameters: -758872.5795174174.
+2026-12-05 23:14:37,151 - INFO - Starting glike optimization.

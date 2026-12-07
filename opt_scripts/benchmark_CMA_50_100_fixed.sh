@@ -4,7 +4,7 @@
 #SBATCH --job-name=CMA_fix
 #SBATCH --time=12:00:00
 #SBATCH --cpus-per-task=20
-#SBATCH --mem=50G
+#SBATCH --mem=0
 #SBATCH --array=50-100:10
 #SBATCH --output=CMA_fixed_50_100_%A_%a.log
 
